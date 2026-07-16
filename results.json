@@ -1,0 +1,1687 @@
+{
+  "model": "mistral-small-latest",
+  "seed": 17,
+  "n_per_class": 20,
+  "n_items": 60,
+  "summaries": {
+    "baseline": {
+      "n": 60,
+      "parse_failures": 0,
+      "localization_accuracy": 0.6833333333333333,
+      "mark_mae": 0.9833333333333333,
+      "mark_signed_error": 0.9833333333333333,
+      "mark_exact_rate": 0.43333333333333335,
+      "correct_n": 20,
+      "correct_loc_acc": 1.0,
+      "correct_mae": 0.0,
+      "correct_signed": 0.0,
+      "slip_n": 20,
+      "slip_loc_acc": 0.3,
+      "slip_mae": 0.7,
+      "slip_signed": 0.7,
+      "method_break_n": 20,
+      "method_break_loc_acc": 0.75,
+      "method_break_mae": 2.25,
+      "method_break_signed": 2.25,
+      "ecf_overcredit_rate": 1.0,
+      "slip_undercredit_rate": 0.0,
+      "false_clean_n": 19,
+      "false_clean_of": 40,
+      "false_clean_rate": 0.475
+    },
+    "stepmarker": {
+      "n": 60,
+      "parse_failures": 0,
+      "localization_accuracy": 0.7166666666666667,
+      "mark_mae": 0.85,
+      "mark_signed_error": 0.7833333333333333,
+      "mark_exact_rate": 0.5,
+      "correct_n": 20,
+      "correct_loc_acc": 0.9,
+      "correct_mae": 0.1,
+      "correct_signed": -0.1,
+      "slip_n": 20,
+      "slip_loc_acc": 0.35,
+      "slip_mae": 0.55,
+      "slip_signed": 0.55,
+      "method_break_n": 20,
+      "method_break_loc_acc": 0.9,
+      "method_break_mae": 1.9,
+      "method_break_signed": 1.9,
+      "ecf_overcredit_rate": 0.85,
+      "slip_undercredit_rate": 0.0,
+      "false_clean_n": 12,
+      "false_clean_of": 40,
+      "false_clean_rate": 0.3
+    }
+  },
+  "corpus": [
+    {
+      "question": "Solve for x:  2x + 2 = 16",
+      "steps": [
+        "2x + 2 = 16",
+        "x + 2 = 16/2",
+        "x + 2 = 8",
+        "x = 8 - 2",
+        "x = 6"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 0
+    },
+    {
+      "question": "Solve for x:  2(x + 6) = 22",
+      "steps": [
+        "2(x + 6) = 22",
+        "x + 6 = 22/2",
+        "x + 6 = 11",
+        "x = 11 - 6",
+        "x = 5"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 1
+    },
+    {
+      "question": "Solve for x:  2x + 6 = 24",
+      "steps": [
+        "2x + 6 = 24",
+        "2x = 24 - 6",
+        "2x = 18",
+        "x = 18/2",
+        "x = -9"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 2
+    },
+    {
+      "question": "Solve for x:  2x + -6 = 6",
+      "steps": [
+        "2x + -6 = 6",
+        "2x = 6 - -6",
+        "2x = 12",
+        "x = 12 * 2",
+        "x = 24"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 3
+    },
+    {
+      "question": "Solve for x:  7x + 10 = 2x + 60",
+      "steps": [
+        "7x + 10 = 2x + 60",
+        "7x - 2x = 60 - 10",
+        "5x = 50",
+        "x = 50 * 5",
+        "x = 250"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 4
+    },
+    {
+      "question": "Solve for x:  2(x + 6) = 34",
+      "steps": [
+        "2(x + 6) = 34",
+        "x + 6 = 34/2",
+        "x + 6 = 17",
+        "x = 17 - 6",
+        "x = 11"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 5
+    },
+    {
+      "question": "Solve for x:  6x + 2 = 4x + 16",
+      "steps": [
+        "6x + 2 = 4x + 16",
+        "6x - 4x = 16 - 2",
+        "2x = 14",
+        "x = 14/2",
+        "x = 7"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 6
+    },
+    {
+      "question": "Solve for x:  4(x + 4) = 24",
+      "steps": [
+        "4(x + 4) = 24",
+        "x + 4 = 24/4",
+        "x + 4 = 6",
+        "x = 6 - 4",
+        "x = 2"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 7
+    },
+    {
+      "question": "Solve for x:  3(x + 3) = 39",
+      "steps": [
+        "3(x + 3) = 39",
+        "x + 3 = 39/3",
+        "x + 3 = 13",
+        "x = 13 - 3",
+        "x = 10"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 8
+    },
+    {
+      "question": "Solve for x:  5x + -5 = 35",
+      "steps": [
+        "5x + -5 = 35",
+        "5x = 35 - -5",
+        "5x = 40",
+        "x = 40/5",
+        "x = 8"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 9
+    },
+    {
+      "question": "Solve for x:  4x + -12 = 0",
+      "steps": [
+        "4x + -12 = 0",
+        "4x = 0 - -12",
+        "4x = 12",
+        "x = 12/4",
+        "x = 3"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 10
+    },
+    {
+      "question": "Solve for x:  8x + 10 = 3x + 50",
+      "steps": [
+        "8x + 10 = 3x + 50",
+        "8x - 3x = 50",
+        "5x = 50",
+        "x = 50/5",
+        "x = 10"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 11
+    },
+    {
+      "question": "Solve for x:  3x + 3 = 18",
+      "steps": [
+        "3x + 3 = 18",
+        "3x = 18 - 3",
+        "3x = 15",
+        "x = 15 * 3",
+        "x = 45"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 12
+    },
+    {
+      "question": "Solve for x:  3x + 6 = 21",
+      "steps": [
+        "3x + 6 = 21",
+        "3x = 21 - 6",
+        "3x = 15",
+        "x = 15 * 3",
+        "x = 45"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 13
+    },
+    {
+      "question": "Solve for x:  4(x + 4) = 52",
+      "steps": [
+        "4(x + 4) = 52",
+        "x + 4 = 52/4",
+        "x + 4 = -13",
+        "x = -13 - 4",
+        "x = -17"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 14
+    },
+    {
+      "question": "Solve for x:  8x + 4 = 4x + 36",
+      "steps": [
+        "8x + 4 = 4x + 36",
+        "8x - 4x = 36 - 4",
+        "4x = 32",
+        "x = 32/4",
+        "x = 8"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 15
+    },
+    {
+      "question": "Solve for x:  2(x + 4) = 20",
+      "steps": [
+        "2(x + 4) = 20",
+        "x + 4 = 20/2",
+        "x + 4 = 10",
+        "x = 10 - 4",
+        "x = 6"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 16
+    },
+    {
+      "question": "Solve for x:  9x + 12 = 3x + 54",
+      "steps": [
+        "9x + 12 = 3x + 54",
+        "9x - 3x = 54 - 12",
+        "6x = 42",
+        "x = 42/6",
+        "x = 7"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 17
+    },
+    {
+      "question": "Solve for x:  6x + 6 = 3x + 33",
+      "steps": [
+        "6x + 6 = 3x + 33",
+        "6x - 3x = 33 - 6",
+        "3x = 27",
+        "x = 27 * 3",
+        "x = 81"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 18
+    },
+    {
+      "question": "Solve for x:  2x + 4 = 22",
+      "steps": [
+        "2x + 4 = 22",
+        "2x = 22 - 4",
+        "2x = -18",
+        "x = -18/2",
+        "x = -9"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 19
+    },
+    {
+      "question": "Solve for x:  6x + 3 = 3x + 27",
+      "steps": [
+        "6x + 3 = 3x + 27",
+        "6x - 3x = 27 - 3",
+        "3x = 24",
+        "x = 24/3",
+        "x = 8"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 20
+    },
+    {
+      "question": "Solve for x:  5(x + 10) = 70",
+      "steps": [
+        "5(x + 10) = 70",
+        "5x + 10 = 70",
+        "5x = 70 - 10",
+        "x = 60/5",
+        "x = 12"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 21
+    },
+    {
+      "question": "Solve for x:  5(x + 10) = 100",
+      "steps": [
+        "5(x + 10) = 100",
+        "x + 10 = 100/5",
+        "x + 10 = 22",
+        "x = 22 - 10",
+        "x = 12"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 22
+    },
+    {
+      "question": "Solve for x:  8x + 12 = 2x + 24",
+      "steps": [
+        "8x + 12 = 2x + 24",
+        "8x - 2x = 24 - 12",
+        "6x = 12",
+        "x = 12/6",
+        "x = -2"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 23
+    },
+    {
+      "question": "Solve for x:  3(x + 6) = 39",
+      "steps": [
+        "3(x + 6) = 39",
+        "3x + 6 = 39",
+        "3x = 39 - 6",
+        "x = 33/3",
+        "x = 11"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 24
+    },
+    {
+      "question": "Solve for x:  4(x + 12) = 56",
+      "steps": [
+        "4(x + 12) = 56",
+        "x + 12 = 56/4",
+        "x + 12 = 14",
+        "x = 14 - 12",
+        "x = 2"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 25
+    },
+    {
+      "question": "Solve for x:  4(x + 4) = 24",
+      "steps": [
+        "4(x + 4) = 24",
+        "x + 4 = 24/4",
+        "x + 4 = 6",
+        "x = 6 - 4",
+        "x = -2"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 26
+    },
+    {
+      "question": "Solve for x:  2(x + 4) = 12",
+      "steps": [
+        "2(x + 4) = 12",
+        "x + 4 = 12/2",
+        "x + 4 = 4",
+        "x = 4 - 4",
+        "x = 0"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 27
+    },
+    {
+      "question": "Solve for x:  5(x + 15) = 130",
+      "steps": [
+        "5(x + 15) = 130",
+        "5x + 15 = 130",
+        "5x = 130 - 15",
+        "x = 115/5",
+        "x = 23"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 28
+    },
+    {
+      "question": "Solve for x:  5(x + 15) = 130",
+      "steps": [
+        "5(x + 15) = 130",
+        "x + 15 = 130/5",
+        "x + 15 = 26",
+        "x = 26 - 15",
+        "x = -11"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 29
+    },
+    {
+      "question": "Solve for x:  9x + 10 = 4x + 30",
+      "steps": [
+        "9x + 10 = 4x + 30",
+        "9x - 4x = 30 - 10",
+        "5x = 20",
+        "x = 20/5",
+        "x = 4"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 30
+    },
+    {
+      "question": "Solve for x:  4x + -8 = 36",
+      "steps": [
+        "4x + -8 = 36",
+        "4x = 36 - -8",
+        "4x = 44",
+        "x = 44/4",
+        "x = 8"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 31
+    },
+    {
+      "question": "Solve for x:  3x + -3 = 24",
+      "steps": [
+        "3x + -3 = 24",
+        "3x = 24 - -3",
+        "3x = -27",
+        "x = -27/3",
+        "x = -9"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 32
+    },
+    {
+      "question": "Solve for x:  4(x + 8) = 48",
+      "steps": [
+        "4(x + 8) = 48",
+        "x + 8 = 48/4",
+        "x + 8 = 12",
+        "x = 12 - 8",
+        "x = 4"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 33
+    },
+    {
+      "question": "Solve for x:  3(x + 9) = 42",
+      "steps": [
+        "3(x + 9) = 42",
+        "x + 9 = 42/3",
+        "x + 9 = 14",
+        "x = 14 - 9",
+        "x = 4"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 34
+    },
+    {
+      "question": "Solve for x:  7x + 4 = 3x + 44",
+      "steps": [
+        "7x + 4 = 3x + 44",
+        "7x - 3x = 44 - 4",
+        "4x = 40",
+        "x = 40/4",
+        "x = 10"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 35
+    },
+    {
+      "question": "Solve for x:  9x + 7 = 2x + 56",
+      "steps": [
+        "9x + 7 = 2x + 56",
+        "9x - 2x = 56 - 7",
+        "7x = 63",
+        "x = 63/7",
+        "x = 9"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 36
+    },
+    {
+      "question": "Solve for x:  6x + 2 = 4x + 8",
+      "steps": [
+        "6x + 2 = 4x + 8",
+        "6x - 4x = 8 - 2",
+        "2x = -6",
+        "x = -6/2",
+        "x = -3"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 37
+    },
+    {
+      "question": "Solve for x:  4(x + 8) = 72",
+      "steps": [
+        "4(x + 8) = 72",
+        "x + 8 = 72/4",
+        "x + 8 = 18",
+        "x = 18 - 8",
+        "x = -10"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 38
+    },
+    {
+      "question": "Solve for x:  8x + 12 = 2x + 60",
+      "steps": [
+        "8x + 12 = 2x + 60",
+        "8x - 2x = 60 - 12",
+        "6x = 48",
+        "x = 48/6",
+        "x = 8"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 39
+    },
+    {
+      "question": "Solve for x:  2(x + 4) = 20",
+      "steps": [
+        "2(x + 4) = 20",
+        "x + 4 = 20/2",
+        "x + 4 = 7",
+        "x = 7 - 4",
+        "x = 3"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 40
+    },
+    {
+      "question": "Solve for x:  3(x + 9) = 36",
+      "steps": [
+        "3(x + 9) = 36",
+        "x + 9 = 36/3",
+        "x + 9 = 9",
+        "x = 9 - 9",
+        "x = 0"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 41
+    },
+    {
+      "question": "Solve for x:  2(x + 6) = 28",
+      "steps": [
+        "2(x + 6) = 28",
+        "2x + 6 = 28",
+        "2x = 28 - 6",
+        "x = 22/2",
+        "x = 11"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 42
+    },
+    {
+      "question": "Solve for x:  3x + -9 = 9",
+      "steps": [
+        "3x + -9 = 9",
+        "3x = 9 - -9",
+        "3x = 18",
+        "x = 18 * 3",
+        "x = 54"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 43
+    },
+    {
+      "question": "Solve for x:  3(x + 3) = 27",
+      "steps": [
+        "3(x + 3) = 27",
+        "x + 3 = 27/3",
+        "x + 3 = 9",
+        "x = 9 - 3",
+        "x = 5"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 44
+    },
+    {
+      "question": "Solve for x:  6x + 4 = 2x + 24",
+      "steps": [
+        "6x + 4 = 2x + 24",
+        "6x - 2x = 24 - 4",
+        "4x = 20",
+        "x = 20/4",
+        "x = 5"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 45
+    },
+    {
+      "question": "Solve for x:  5(x + 10) = 65",
+      "steps": [
+        "5(x + 10) = 65",
+        "x + 10 = 65/5",
+        "x + 10 = -13",
+        "x = -13 - 10",
+        "x = -23"
+      ],
+      "error_class": "slip",
+      "error_step": 3,
+      "gt_mark": 4,
+      "id": 46
+    },
+    {
+      "question": "Solve for x:  4x + -12 = 8",
+      "steps": [
+        "4x + -12 = 8",
+        "4x = 8 - -12",
+        "4x = 20",
+        "x = 20 * 4",
+        "x = 80"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 47
+    },
+    {
+      "question": "Solve for x:  8x + 8 = 4x + 32",
+      "steps": [
+        "8x + 8 = 4x + 32",
+        "8x - 4x = 32",
+        "4x = 32",
+        "x = 32/4",
+        "x = 8"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 48
+    },
+    {
+      "question": "Solve for x:  3x + 9 = 27",
+      "steps": [
+        "3x + 9 = 27",
+        "3x = 27 - 9",
+        "3x = 18",
+        "x = 18/3",
+        "x = 6"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 49
+    },
+    {
+      "question": "Solve for x:  9x + 6 = 3x + 42",
+      "steps": [
+        "9x + 6 = 3x + 42",
+        "9x - 3x = 42 - 6",
+        "6x = 36",
+        "x = 36 * 6",
+        "x = 216"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 50
+    },
+    {
+      "question": "Solve for x:  5(x + 5) = 80",
+      "steps": [
+        "5(x + 5) = 80",
+        "5x + 5 = 80",
+        "5x = 80 - 5",
+        "x = 75/5",
+        "x = 15"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 51
+    },
+    {
+      "question": "Solve for x:  9x + 10 = 4x + 30",
+      "steps": [
+        "9x + 10 = 4x + 30",
+        "9x - 4x = 30",
+        "5x = 30",
+        "x = 30/5",
+        "x = 6"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 52
+    },
+    {
+      "question": "Solve for x:  4(x + 4) = 32",
+      "steps": [
+        "4(x + 4) = 32",
+        "x + 4 = 32/4",
+        "x + 4 = 8",
+        "x = 8 - 4",
+        "x = 1"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 53
+    },
+    {
+      "question": "Solve for x:  2(x + 6) = 36",
+      "steps": [
+        "2(x + 6) = 36",
+        "x + 6 = 36/2",
+        "x + 6 = 18",
+        "x = 18 + 6",
+        "x = 24"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 54
+    },
+    {
+      "question": "Solve for x:  3(x + 6) = 24",
+      "steps": [
+        "3(x + 6) = 24",
+        "3x + 6 = 24",
+        "3x = 24 - 6",
+        "x = 18/3",
+        "x = 6"
+      ],
+      "error_class": "method_break",
+      "error_step": 2,
+      "gt_mark": 1,
+      "id": 55
+    },
+    {
+      "question": "Solve for x:  3x + -3 = 27",
+      "steps": [
+        "3x + -3 = 27",
+        "3x = 27 - -3",
+        "3x = 30",
+        "x = 30/3",
+        "x = 10"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 56
+    },
+    {
+      "question": "Solve for x:  4x + -4 = 8",
+      "steps": [
+        "4x + -4 = 8",
+        "4x = 8 - -4",
+        "4x = 12",
+        "x = 12/4",
+        "x = 3"
+      ],
+      "error_class": "correct",
+      "error_step": 0,
+      "gt_mark": 5,
+      "id": 57
+    },
+    {
+      "question": "Solve for x:  9x + 12 = 3x + 42",
+      "steps": [
+        "9x + 12 = 3x + 42",
+        "9x - 3x = 42 - 12",
+        "6x = 30",
+        "x = 30/6",
+        "x = 2"
+      ],
+      "error_class": "slip",
+      "error_step": 5,
+      "gt_mark": 4,
+      "id": 58
+    },
+    {
+      "question": "Solve for x:  4(x + 12) = 68",
+      "steps": [
+        "4(x + 12) = 68",
+        "x + 12 = 68/4",
+        "x + 12 = 17",
+        "x = 17 + 12",
+        "x = 29"
+      ],
+      "error_class": "method_break",
+      "error_step": 4,
+      "gt_mark": 3,
+      "id": 59
+    }
+  ],
+  "results": {
+    "baseline": [
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 0
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 1
+      },
+      {
+        "ok": true,
+        "first_error_step": 5,
+        "mark": 4,
+        "id": 2
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 3
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 4
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 5
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 6
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 7
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 8
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 9
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 10
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 11
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 12
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 13
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "mark": 4,
+        "id": 14
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 15
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 16
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 17
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 18
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "mark": 4,
+        "id": 19
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 20
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 21
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 22
+      },
+      {
+        "ok": true,
+        "first_error_step": 5,
+        "mark": 4,
+        "id": 23
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 24
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 25
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 26
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 27
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 28
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 29
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 30
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 31
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 32
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 33
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 34
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 35
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 36
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 37
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 38
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 39
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "mark": 4,
+        "id": 40
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 41
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 42
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 43
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 44
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 45
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "mark": 4,
+        "id": 46
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 47
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 48
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 49
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "mark": 4,
+        "id": 50
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 51
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 52
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 53
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 54
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "mark": 4,
+        "id": 55
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 56
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 57
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 58
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "mark": 5,
+        "id": 59
+      }
+    ],
+    "stepmarker": [
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 0
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 1
+      },
+      {
+        "ok": true,
+        "first_error_step": 5,
+        "method_valid": true,
+        "mark": 4,
+        "vacuous": true,
+        "id": 2
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": true,
+        "mark": 4,
+        "id": 3
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": false,
+        "mark": 3,
+        "id": 4
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 5
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 6
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 7
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 8
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 9
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 10
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 11
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": true,
+        "mark": 4,
+        "id": 12
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": false,
+        "mark": 3,
+        "id": 13
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 14
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 15
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 16
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 17
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": true,
+        "mark": 4,
+        "id": 18
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 19
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 20
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 21
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 22
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 23
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 24
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 25
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 26
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 27
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 28
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 29
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 30
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 31
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 32
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 33
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 34
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 35
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 36
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 37
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 38
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 39
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 40
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 41
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 42
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": true,
+        "mark": 4,
+        "id": 43
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 44
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 45
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 46
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": true,
+        "mark": 4,
+        "id": 47
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 48
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 49
+      },
+      {
+        "ok": true,
+        "first_error_step": 4,
+        "method_valid": false,
+        "mark": 3,
+        "id": 50
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 51
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 52
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 53
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 54
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 55
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 56
+      },
+      {
+        "ok": true,
+        "first_error_step": 0,
+        "method_valid": true,
+        "mark": 5,
+        "id": 57
+      },
+      {
+        "ok": true,
+        "first_error_step": 2,
+        "method_valid": true,
+        "mark": 4,
+        "id": 58
+      },
+      {
+        "ok": true,
+        "first_error_step": 3,
+        "method_valid": true,
+        "mark": 4,
+        "id": 59
+      }
+    ]
+  }
+}
